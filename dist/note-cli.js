@@ -509,7 +509,7 @@ var Fe = c(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n[
 var Qe = c(/^(bull)([ \t][^\n]*?)?(?:\n|$)/).replace(/bull/g, oe).getRegex();
 var K = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul";
 var ue = /<!--(?:-?>|[\s\S]*?(?:-->|$))/;
-var Ue = c("^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n*|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>[^\\n]*\\n*|$)|<![A-Z][\\s\\S]*?(?:>[^\\n]*\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>[^\\n]*\\n*|$)|</?(tag)(?:[ \\t]+|\\n|/?>|$)[\\s\\S]*?(?:(?:\\n[ \t]*)+\\n|$)|<(?!(?:script|pre|style|textarea)(?![a-z0-9-]))([a-z][a-z0-9-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ \t]*)+\\n|$)|</[a-z][a-z0-9-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))", "i").replace("comment", ue).replace("tag", K).replace("attribute", / +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex();
+var Ue = c("^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n*|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>[^\\n]*\\n*|$)|<![A-Z][\\s\\S]*?(?:>[^\\n]*\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>[^\\n]*\\n*|$)|</?(tag)(?:[ \\t]+|\\n|/?>|$)[\\s\\S]*?(?:(?:\\n[ \t]*)+\\n|$)|<(?!(?:script|pre|style|textarea)(?![a-z0-9-]))([a-z][a-z0-9-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ \t]*)+\\n|$)|</[a-z][a-z0-9-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ \t]*)+\\n|$))", "i").replace("comment", ue).replace("tag", K).replace("attribute", / +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex();
 var Pe = (a) => c(ae).replace("hr", W).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("|table", "").replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", a).replace("html", " {0,3}(?:</?(?:tag)(?: +|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", K).getRegex();
 var We = Pe(/ {0,3}(?:[*+-]|1[.)])[ \t]+[^ \t\n]/);
 var Ke = Pe(/ {0,3}(?:[*+-]|\d{1,9}[.)])(?:[ \t]|\n|$)/);
@@ -1587,7 +1587,7 @@ var E = class {
     return e;
   }
 };
-var w = class a2 {
+var w = class a {
   options;
   renderer;
   textRenderer;
@@ -1595,10 +1595,10 @@ var w = class a2 {
     this.options = e || S, this.options.renderer = this.options.renderer || new C, this.renderer = this.options.renderer, this.renderer.options = this.options, this.renderer.parser = this, this.textRenderer = new E, this.textRenderer.parser = this;
   }
   static parse(e, t) {
-    return new a2(t).parse(e);
+    return new a(t).parse(e);
   }
   static parseInline(e, t) {
-    return new a2(t).parseInline(e);
+    return new a(t).parseInline(e);
   }
   parse(e) {
     this.renderer.parser = this;
@@ -1768,12 +1768,12 @@ var I = class {
     return e ? w.parse : w.parseInline;
   }
 };
-function z(a3, e) {
+function z(a, e) {
   if (Array.isArray(e))
     for (let t = 0;t < e.length; t++)
-      a3.push(e[t]);
+      a.push(e[t]);
   else
-    a3.push(e);
+    a.push(e);
 }
 var Y = class {
   defaults = H();
@@ -1956,20 +1956,20 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   }
 };
 var q = new Y;
-function x(a3, e) {
-  return q.parse(a3, e);
+function x(a, e) {
+  return q.parse(a, e);
 }
-x.options = x.setOptions = function(a3) {
-  return q.setOptions(a3), x.defaults = q.defaults, se(x.defaults), x;
+x.options = x.setOptions = function(a) {
+  return q.setOptions(a), x.defaults = q.defaults, se(x.defaults), x;
 };
 x.getDefaults = H;
 x.defaults = S;
-function Bt(...a3) {
-  return q.use(...a3), x.defaults = q.defaults, se(x.defaults), x;
+function Bt(...a) {
+  return q.use(...a), x.defaults = q.defaults, se(x.defaults), x;
 }
 x.use = Bt;
-x.walkTokens = function(a3, e) {
-  return q.walkTokens(a3, e);
+x.walkTokens = function(a, e) {
+  return q.walkTokens(a, e);
 };
 x.parseInline = q.parseInline;
 x.Parser = w;
@@ -2105,7 +2105,7 @@ function markdownToNoteHtml(markdown, opts = {}) {
 var PAYWALL_MARKER = /^<!--\s*paywall\s*-->$/i;
 var PAYWALL_LINE = "<paywall-line></paywall-line>";
 function figure(src, token) {
-  const caption = token.title ? `<figcaption>${escapeHtml(token.title)}</figcaption>` : "";
+  const caption = `<figcaption>${token.title ? escapeHtml(token.title) : ""}</figcaption>`;
   return `<figure><img src="${escapeAttr(src)}" alt="${escapeAttr(token.text ?? "")}" width="620" height="auto">${caption}</figure>
 `;
 }
@@ -2159,10 +2159,10 @@ function obsidianToMarkdown(markdown) {
     }
     if (inFence)
       return line;
-    return line.split(/(`+[^`]*`+)/).map((part, i) => i % 2 ? part : part.replace(/!\[\[([^\]|]+?)(?:\|([^\]]*))?\]\]/g, (_2, src, alt = "") => {
+    return line.split(/(`+[^`]*`+)/).map((part, i) => i % 2 ? part : part.replace(/!\[\[([^\]|]+?)(?:\|([^\]]*))?\]\]/g, (_, src, alt = "") => {
       const target = src.trim();
       return /^\d+(x\d+)?$/.test(alt.trim()) ? `![](<${target}>)` : `![${alt.trim()}](<${target}>)`;
-    }).replace(/\[\[([^\]|]+?)(?:\|([^\]]*))?\]\]/g, (_2, page, label) => (label ?? page).trim()).replace(/==(?=\S)([^=\n]+?)(?<=\S)==/g, "**$1**")).join("");
+    }).replace(/\[\[([^\]|]+?)(?:\|([^\]]*))?\]\]/g, (_, page, label) => (label ?? page).trim()).replace(/==(?=\S)([^=\n]+?)(?<=\S)==/g, "**$1**")).join("");
   }).join(`
 `);
 }
@@ -2468,11 +2468,11 @@ async function paginate(limit, pageSize, fetchBatch, startOffset = 0, normalize 
 }
 var num = (v) => typeof v === "number" ? v : null;
 var bool = (v) => typeof v === "boolean" ? v : null;
-async function searchNotes(client, q2, opts = {}) {
+async function searchNotes(client, q, opts = {}) {
   return paginate(opts.limit ?? 20, 20, async (start, size) => {
     const res = await client.request("/v3/searches", {
       auth: "optional",
-      query: { context: "note", q: q2, size, start, sort: opts.sort ?? "popular" }
+      query: { context: "note", q, size, start, sort: opts.sort ?? "popular" }
     });
     const notes = res?.data?.notes ?? {};
     return { rows: notes.contents, total: num(notes.total_count), isLastPage: bool(notes.is_last_page) };
@@ -2483,10 +2483,10 @@ var SEARCH_NORMALIZERS = {
   magazine: tryNormalizeMagazine,
   hashtag: tryNormalizeHashtag
 };
-async function searchOther(client, type, q2, opts = {}) {
+async function searchOther(client, type, q, opts = {}) {
   const bucket = { user: "users", magazine: "magazines", hashtag: "hashtags" }[type];
   return paginate(opts.limit ?? 20, 20, async (start, size) => {
-    const res = await client.request("/v3/searches", { auth: "optional", query: { context: type, q: q2, size, start } });
+    const res = await client.request("/v3/searches", { auth: "optional", query: { context: type, q, size, start } });
     const list = res?.data?.[bucket] ?? {};
     return { rows: list.contents, total: num(list.total_count), isLastPage: bool(list.is_last_page) };
   }, opts.start ?? 0, SEARCH_NORMALIZERS[type]);
@@ -2579,9 +2579,9 @@ async function categories(client) {
   if (!Array.isArray(list))
     return [];
   const out = [{ id: null, name: "\u6CE8\u76EE (featured)", slug: "featured" }];
-  for (const c2 of list) {
-    if (typeof c2?.engName === "string" && typeof c2?.endpoint === "string" && c2.endpoint.includes("/v1/categories/")) {
-      out.push({ id: num(c2.id), name: String(c2.name ?? c2.engName), slug: c2.engName });
+  for (const c of list) {
+    if (typeof c?.engName === "string" && typeof c?.endpoint === "string" && c.endpoint.includes("/v1/categories/")) {
+      out.push({ id: num(c.id), name: String(c.name ?? c.engName), slug: c.engName });
     }
   }
   return out;
@@ -2732,29 +2732,29 @@ async function searchStockPhotos(client, opts) {
   const rows = Array.isArray(d.contents) ? d.contents : [];
   const items = [];
   const skipped = [];
-  for (const [index, x2] of rows.entries()) {
-    const id = Number(x2?.stockPhotoImageId ?? x2?.stock_photo_image_id);
-    const original = x2?.url?.original;
+  for (const [index, x] of rows.entries()) {
+    const id = Number(x?.stockPhotoImageId ?? x?.stock_photo_image_id);
+    const original = x?.url?.original;
     if (!Number.isInteger(id) || id <= 0 || typeof original !== "string") {
       skipped.push({ index, reason: "missing stockPhotoImageId or url.original" });
       continue;
     }
-    const pd = (x2.isPublicDomainImage ?? x2.is_public_domain_image) === true;
-    const art = x2.publicDomainImageDetail ?? x2.public_domain_image_detail ?? {};
+    const pd = (x.isPublicDomainImage ?? x.is_public_domain_image) === true;
+    const art = x.publicDomainImageDetail ?? x.public_domain_image_detail ?? {};
     const artwork = pd ? { title: art.title ?? null, artistName: art.artistName ?? art.artist_name ?? null, museumName: art.museumName ?? art.museum_name ?? null } : null;
-    const creator = !pd && x2.user?.urlname ? { urlname: String(x2.user.urlname), nickname: x2.user.nickname ?? null } : null;
+    const creator = !pd && x.user?.urlname ? { urlname: String(x.user.urlname), nickname: x.user.nickname ?? null } : null;
     items.push({
       eyecatch: stockPhotoRef(id, original.split("?")[0]),
       stockPhotoImageId: id,
-      thumbnailUrl: x2.url.stockPhotoThumb ?? x2.url.stock_photo_thumb ?? x2.url.imageUrl ?? null,
+      thumbnailUrl: x.url.stockPhotoThumb ?? x.url.stock_photo_thumb ?? x.url.imageUrl ?? null,
       originalUrl: original,
-      width: typeof x2.size?.width === "number" ? x2.size.width : null,
-      height: typeof x2.size?.height === "number" ? x2.size.height : null,
-      keywords: Array.isArray(x2.keywords) ? x2.keywords.map((k) => k?.text).filter((t) => typeof t === "string") : [],
+      width: typeof x.size?.width === "number" ? x.size.width : null,
+      height: typeof x.size?.height === "number" ? x.size.height : null,
+      keywords: Array.isArray(x.keywords) ? x.keywords.map((k) => k?.text).filter((t) => typeof t === "string") : [],
       credit: artwork ? [artwork.artistName, artwork.museumName].filter(Boolean).join(" / ") || null : creator?.urlname ?? null,
       creator,
       artwork,
-      sourceNote: !pd && x2.note?.key ? { key: String(x2.note.key), title: x2.note.name ?? null } : null
+      sourceNote: !pd && x.note?.key ? { key: String(x.note.key), title: x.note.name ?? null } : null
     });
   }
   return { items, isLastPage: typeof d.isLastPage === "boolean" ? d.isLastPage : d.is_last_page ?? null, skipped };
@@ -2788,10 +2788,10 @@ async function postComment(client, key, text, opts = {}) {
   });
   if (res?.error)
     throw new CliError("API_ERROR", `Comment was rejected: ${res.error.message ?? JSON.stringify(res.error)}`, { detail: res });
-  const c2 = tryNormalizeComment(res?.data ?? res);
-  if (typeof c2 === "string")
-    throw new CliError("API_ERROR", `Comment was posted but the response was unexpected: ${c2}.`, { detail: res });
-  return c2;
+  const c = tryNormalizeComment(res?.data ?? res);
+  if (typeof c === "string")
+    throw new CliError("API_ERROR", `Comment was posted but the response was unexpected: ${c}.`, { detail: res });
+  return c;
 }
 async function deleteComment(client, key, commentKey) {
   await write(client, `/v3/notes/${encodeURIComponent(key)}/note_comments/${encodeURIComponent(commentKey)}`, "DELETE");
@@ -2857,7 +2857,7 @@ async function membershipAccess(client) {
 var GRAPHQL_URL = "https://graphql.note.com/graphql";
 async function graphql(client, query, variables) {
   const auth = await client.requestRaw("/v3/graphql/auth", { method: "POST", auth: "required" });
-  const token = auth.headers.getSetCookie().map((c2) => c2.match(/^note_gql_auth_token=([^;]+)/)?.[1]).find(Boolean);
+  const token = auth.headers.getSetCookie().map((c) => c.match(/^note_gql_auth_token=([^;]+)/)?.[1]).find(Boolean);
   if (!token)
     throw new CliError("AUTH_ERROR", "note did not issue a GraphQL token; run `note-cli auth login` again.");
   const res = await client.request(GRAPHQL_URL, { method: "POST", json: { query, variables }, bearer: token });
@@ -3019,7 +3019,7 @@ var NOTE_ARTICLE = /^https:\/\/note\.com\/[A-Za-z0-9_-]+\/n\/(n[0-9a-f]{8,})\/?(
 function embedService(url) {
   if (NOTE_ARTICLE.test(url))
     return "note";
-  return SERVICES.find(([, re2]) => re2.test(url))?.[0] ?? null;
+  return SERVICES.find(([, re]) => re.test(url))?.[0] ?? null;
 }
 async function createEmbed(client, noteKey, url) {
   const article = url.match(NOTE_ARTICLE);
@@ -3029,11 +3029,11 @@ async function createEmbed(client, noteKey, url) {
     form.append("height", "211");
     form.append("embeddable_type", "Note");
     form.append("embeddable_key", noteKey);
-    const res2 = await client.request("/v1/embed", { method: "POST", auth: "required", editor: true, form });
-    const key2 = res2?.data?.embedded_content?.key;
-    if (typeof key2 !== "string")
-      throw new CliError("API_ERROR", `note did not return an embed for ${url}.`, { detail: res2 });
-    return { service: "note", key: key2, url, identifier: article[1], html: null };
+    const res = await client.request("/v1/embed", { method: "POST", auth: "required", editor: true, form });
+    const key = res?.data?.embedded_content?.key;
+    if (typeof key !== "string")
+      throw new CliError("API_ERROR", `note did not return an embed for ${url}.`, { detail: res });
+    return { service: "note", key, url, identifier: article[1], html: null };
   }
   let service = embedService(url);
   if (!service) {
@@ -3139,16 +3139,16 @@ class Cdp {
     });
   }
   static connect(url) {
-    return new Promise((resolve2, reject) => {
+    return new Promise((resolve, reject) => {
       const ws = new WebSocket(url);
-      ws.addEventListener("open", () => resolve2(new Cdp(ws)), { once: true });
+      ws.addEventListener("open", () => resolve(new Cdp(ws)), { once: true });
       ws.addEventListener("error", () => reject(new Error(`Cannot connect to ${url}`)), { once: true });
     });
   }
   send(method, params = {}, sessionId) {
     const id = this.nextId++;
-    return new Promise((resolve2, reject) => {
-      this.pending.set(id, { resolve: resolve2, reject });
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
       this.ws.send(JSON.stringify({ id, method, params, ...sessionId ? { sessionId } : {} }));
     });
   }
@@ -3211,7 +3211,7 @@ async function browserLogin(opts) {
       const onLoginPage = targetInfos.some((t) => t.type === "page" && /note\.com\/login/.test(t.url));
       if (!onLoginPage) {
         const { cookies } = await cdp.send("Storage.getCookies");
-        const map = Object.fromEntries(cookies.filter((c2) => /(^|\.)note\.com$/.test(c2.domain.replace(/^\./, ""))).map((c2) => [c2.name, c2.value]));
+        const map = Object.fromEntries(cookies.filter((c) => /(^|\.)note\.com$/.test(c.domain.replace(/^\./, ""))).map((c) => [c.name, c.value]));
         if (map._note_session_v5 && await opts.isLoggedIn(map))
           return map;
       }
@@ -3459,9 +3459,9 @@ var COMMANDS = {
       const cookies = await browserLogin({
         timeoutSec: int(values.timeout, "timeout"),
         browser: typeof values.browser === "string" ? values.browser : undefined,
-        isLoggedIn: async (c2) => {
+        isLoggedIn: async (c) => {
           try {
-            await currentUser(new NoteClient({ session: { cookies: c2, savedAt: "probe" } }));
+            await currentUser(new NoteClient({ session: { cookies: c, savedAt: "probe" } }));
             return true;
           } catch {
             return false;
@@ -3642,22 +3642,22 @@ var COMMANDS = {
     },
     args: 1,
     async run({ values, positionals, client }) {
-      const q2 = positionals.join(" ");
+      const q = positionals.join(" ");
       const type = oneOf(values.type, ["note", "user", "magazine", "hashtag"], "type");
       if (type !== "note") {
-        const res2 = await searchOther(client, type, q2, {
+        const res = await searchOther(client, type, q, {
           limit: int(values.limit, "limit"),
           start: int(values.start, "start")
         });
         const field = { user: "users", magazine: "magazines", hashtag: "hashtags" }[type];
-        return { query: q2, type, total: res2.total, count: res2.items.length, exhausted: res2.exhausted, [field]: res2.items, ...skippedField(res2.skipped) };
+        return { query: q, type, total: res.total, count: res.items.length, exhausted: res.exhausted, [field]: res.items, ...skippedField(res.skipped) };
       }
-      const res = await searchNotes(client, q2, {
+      const res = await searchNotes(client, q, {
         sort: oneOf(values.sort, SORTS, "sort"),
         limit: int(values.limit, "limit"),
         start: int(values.start, "start")
       });
-      return { query: q2, total: res.total, count: res.items.length, exhausted: res.exhausted, notes: res.items, ...skippedField(res.skipped) };
+      return { query: q, total: res.total, count: res.items.length, exhausted: res.exhausted, notes: res.items, ...skippedField(res.skipped) };
     }
   },
   hashtag: {
@@ -3808,7 +3808,7 @@ var COMMANDS = {
       const type = oneOf(values.type, ["contest", "theme", "all"], "type");
       const limit = int(values.limit, "limit");
       const res = await contests(client);
-      const items = res.items.filter((c2) => state === "all" || c2.state === state).filter((c2) => type === "all" || type === "theme" === (c2.type === "theme")).sort((a3, b) => (a3.closeAt ?? "9999").localeCompare(b.closeAt ?? "9999"));
+      const items = res.items.filter((c) => state === "all" || c.state === state).filter((c) => type === "all" || type === "theme" === (c.type === "theme")).sort((a, b) => (a.closeAt ?? "9999").localeCompare(b.closeAt ?? "9999"));
       return { state, type, total: items.length, count: Math.min(items.length, limit), contests: items.slice(0, limit), ...skippedField(res.skipped) };
     }
   },
@@ -3822,12 +3822,12 @@ var COMMANDS = {
     },
     args: 1,
     async run({ values, positionals, client }) {
-      const q2 = positionals.join(" ");
-      const res = await searchNotes(client, q2, {
+      const q = positionals.join(" ");
+      const res = await searchNotes(client, q, {
         sort: oneOf(values.sort, SORTS, "sort"),
         limit: int(values.limit, "limit")
       });
-      return { source: { type: "search", query: q2, sort: values.sort, total: res.total }, ...skippedField(res.skipped), ...analyzeNotes(res.items, { top: int(values.top, "top") }) };
+      return { source: { type: "search", query: q, sort: values.sort, total: res.total }, ...skippedField(res.skipped), ...analyzeNotes(res.items, { top: int(values.top, "top") }) };
     }
   },
   "analyze hashtag": {
@@ -3950,8 +3950,8 @@ var COMMANDS = {
       const timeoutSec = int(values.timeout, "timeout");
       const input = positionals[1] ? await readArticleInput(positionals[1], values, client) : null;
       if (values["dry-run"]) {
-        const note2 = input ? { name: input.title, body: dryRunResult(input).html, slug: null, key } : await savedNote(client, key);
-        return { dryRun: true, key, ...publishPreview(buildPublishPayload(note2, settings)) };
+        const note = input ? { name: input.title, body: dryRunResult(input).html, slug: null, key } : await savedNote(client, key);
+        return { dryRun: true, key, ...publishPreview(buildPublishPayload(note, settings)) };
       }
       if (!values.yes) {
         throw new CliError("CONFIRMATION_REQUIRED", "Publishing makes the article public. Pass --yes to publish (try --dry-run first).");
@@ -3986,13 +3986,13 @@ var COMMANDS = {
       });
       if (res.status < 200 || res.status >= 300)
         throw publishError(res, settings);
-      const urlname2 = session.urlname ?? current.user?.urlname;
+      const urlname = session.urlname ?? current.user?.urlname;
       return {
         [settings.publishAt ? "scheduled" : "published"]: true,
         id,
         key,
         title: note.name,
-        url: res.body?.data?.note_url ?? (urlname2 ? `https://note.com/${urlname2}/n/${key}` : null),
+        url: res.body?.data?.note_url ?? (urlname ? `https://note.com/${urlname}/n/${key}` : null),
         ...settings.publishAt ? { publishAt: settings.publishAt } : {},
         price: settings.price,
         hashtags: settings.hashtags,
@@ -4226,8 +4226,8 @@ function dryRunResult(input) {
     ...input.embedUrls.length ? { embeds: input.embedUrls.map((url) => ({ url, service: embedService(url) ?? "decided by note (link card or player)" })) } : {},
     ...input.attachments.size ? { attachments: [...input.attachments.values()].map((f) => ({ path: f.path, mimeType: f.mimeType, bytes: f.bytes.length })) } : {},
     warnings: [
-      ...warnings.filter((w2) => ![...input.attachments.keys()].some((href) => w2.startsWith(`Link "${href}"`))),
-      ...input.eyecatch ? [eyecatchRatioWarning(input.eyecatch)].filter((w2) => !!w2) : []
+      ...warnings.filter((w) => ![...input.attachments.keys()].some((href) => w.startsWith(`Link "${href}"`))),
+      ...input.eyecatch ? [eyecatchRatioWarning(input.eyecatch)].filter((w) => !!w) : []
     ]
   };
 }
@@ -4244,16 +4244,16 @@ async function uploadImages(client, input) {
   }
   return urls;
 }
-async function uploadAndConvert(client, input, noteKey2, uploaded) {
+async function uploadAndConvert(client, input, noteKey, uploaded) {
   const urls = uploaded ?? await uploadImages(client, input);
   const embeds = new Map;
   const blockWarnings = [];
-  if (!noteKey2 && (input.embedUrls.length || input.attachments.size)) {
+  if (!noteKey && (input.embedUrls.length || input.attachments.size)) {
     blockWarnings.push("Embeds and attachments were skipped because the draft was given by numeric id; pass its key (n...) instead.");
-  } else if (noteKey2) {
+  } else if (noteKey) {
     for (const url of input.embedUrls) {
       try {
-        embeds.set(url, await createEmbed(client, noteKey2, url));
+        embeds.set(url, await createEmbed(client, noteKey, url));
       } catch (e) {
         if (!(e instanceof CliError) || e.code === "NOT_LOGGED_IN" || e.code === "AUTH_ERROR")
           throw e;
@@ -4262,7 +4262,7 @@ async function uploadAndConvert(client, input, noteKey2, uploaded) {
     }
     for (const [href, file] of input.attachments) {
       try {
-        embeds.set(href, await uploadAttachment(client, noteKey2, file));
+        embeds.set(href, await uploadAttachment(client, noteKey, file));
       } catch (e) {
         if (!(e instanceof CliError) || e.code === "NOT_LOGGED_IN" || e.code === "AUTH_ERROR")
           throw e;
@@ -4318,7 +4318,7 @@ function imagesField(images, eyecatch, embeds = []) {
 }
 function list(value) {
   const raw = Array.isArray(value) ? value : value === undefined ? [] : [value];
-  return raw.filter((x2) => typeof x2 === "string").flatMap((x2) => x2.split(/[,\u3001]/)).map((x2) => x2.trim()).filter(Boolean);
+  return raw.filter((x) => typeof x === "string").flatMap((x) => x.split(/[,\u3001]/)).map((x) => x.trim()).filter(Boolean);
 }
 function publishSettings(values) {
   const price = int(values.price, "price");
@@ -4327,13 +4327,13 @@ function publishSettings(values) {
   }
   let publishAt;
   if (typeof values.schedule === "string") {
-    const at2 = new Date(values.schedule);
-    if (Number.isNaN(at2.getTime())) {
+    const at = new Date(values.schedule);
+    if (Number.isNaN(at.getTime())) {
       throw new CliError("USAGE", `--schedule is not a date/time: "${values.schedule}". Use e.g. 2026-12-01T09:00+09:00.`);
     }
-    if (at2.getTime() < Date.now() + 5 * 60000)
+    if (at.getTime() < Date.now() + 5 * 60000)
       throw new CliError("USAGE", "--schedule must be at least 5 minutes in the future.");
-    publishAt = at2.toISOString();
+    publishAt = at.toISOString();
   }
   return {
     hashtags: [...new Set(list(values.hashtag).map(hashtag))],
@@ -4361,8 +4361,8 @@ function circlePermissions(choices, access) {
       throw new CliError("USAGE", "--membership all already covers every plan; do not list plans with it.");
     return [{ kind: "circle", keys: [circle.circle.key] }];
   }
-  const known = new Map(access.flatMap((a3) => a3.plans.map((p) => [p.key, p])));
-  const unknown = choices.filter((c2) => !known.has(c2));
+  const known = new Map(access.flatMap((a) => a.plans.map((p) => [p.key, p])));
+  const unknown = choices.filter((c) => !known.has(c));
   if (unknown.length) {
     const plans = [...known.values()].map((p) => `${p.key}${p.name ? ` (${p.name})` : ""}`).join(", ") || "none";
     throw new CliError("USAGE", `Unknown membership plan: ${unknown.join(", ")}. Your plans: ${plans}.`);
@@ -4371,13 +4371,13 @@ function circlePermissions(choices, access) {
 }
 function dashboardRangeFrom(values) {
   const period = oneOf(values.period, Object.keys(DASHBOARD_PERIODS), "period");
-  const date = (x2, name) => {
-    if (x2 === undefined)
+  const date = (x, name) => {
+    if (x === undefined)
       return;
-    if (typeof x2 !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(x2) || Number.isNaN(new Date(x2).getTime())) {
+    if (typeof x !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(x) || Number.isNaN(new Date(x).getTime())) {
       throw new CliError("USAGE", `--${name} must be a date like 2026-10-01.`);
     }
-    return x2;
+    return x;
   };
   const from = date(values.from, "from");
   const to = date(values.to, "to");
@@ -4434,13 +4434,13 @@ function publishError(res, settings) {
   const code = res.status === 401 ? "AUTH_ERROR" : "PUBLISH_FAILED";
   return new CliError(code, `Publishing failed: HTTP ${res.status}. ${message}`, { status: res.status, detail: { challenges: res.challenges, body: res.body } });
 }
-async function follow(client, urlname2, on) {
-  const creator = await getCreator(client, urlname2);
+async function follow(client, urlname, on) {
+  const creator = await getCreator(client, urlname);
   const userKey = creator?.key;
   if (typeof userKey !== "string")
-    throw new CliError("NOT_FOUND", `Could not find creator "${urlname2}".`);
+    throw new CliError("NOT_FOUND", `Could not find creator "${urlname}".`);
   await followUser(client, userKey, on);
-  return { following: on, urlname: urlname2, nickname: creator?.nickname ?? null };
+  return { following: on, urlname, nickname: creator?.nickname ?? null };
 }
 function parseImportedCookies(raw) {
   const s = raw.trim();
@@ -4476,8 +4476,8 @@ async function readStdin() {
   if (process.stdin.isTTY)
     throw new CliError("USAGE", "Expected input on stdin.");
   const chunks = [];
-  for await (const c2 of process.stdin)
-    chunks.push(c2);
+  for await (const c of process.stdin)
+    chunks.push(c);
   return Buffer.concat(chunks).toString("utf8");
 }
 function helpText() {
@@ -4486,8 +4486,8 @@ function helpText() {
     "",
     "Usage: note-cli <command> [options]",
     "",
-    ...Object.values(COMMANDS).map((c2) => `  ${c2.usage}
-      ${c2.summary}`),
+    ...Object.values(COMMANDS).map((c) => `  ${c.usage}
+      ${c.summary}`),
     "",
     "Env: NOTE_COOKIE (Cookie header, overrides saved session), NOTE_CLI_HOME, NOTE_CLI_INTERVAL_MS, NOTE_CLI_DEBUG"
   ];
@@ -4509,8 +4509,8 @@ async function main(argv, deps = {}) {
   }
   const found = findCommand(argv);
   if (!found) {
-    const group = Object.values(COMMANDS).filter((c2) => c2.usage.startsWith(`${argv[0]} `));
-    console.error(group.length ? group.map((c2) => `note-cli ${c2.usage}`).join(`
+    const group = Object.values(COMMANDS).filter((c) => c.usage.startsWith(`${argv[0]} `));
+    console.error(group.length ? group.map((c) => `note-cli ${c.usage}`).join(`
 `) : `Unknown command: ${argv[0]}
 
 ${helpText()}`);
