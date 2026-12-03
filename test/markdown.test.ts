@@ -92,6 +92,13 @@ test("uploaded images become figure blocks lifted out of their paragraph", () =>
   );
   assert.equal(r.warnings.length, 1);
   assert.match(r.warnings[0], /remote URL/);
+
+  // Images without a caption title must still include an empty <figcaption></figcaption> for editor.note.com
+  const noCap = markdownToNoteHtml("![plain](a.png)", { images });
+  assert.match(
+    noCap.html,
+    /<figure name="[^"]+" id="[^"]+"><img src="https:\/\/assets.st-note.com\/img\/1.png" alt="plain" width="620" height="auto"><figcaption><\/figcaption><\/figure>/,
+  );
 });
 
 test("imageRefs lists each image src once, including nested ones", () => {

@@ -153,7 +153,9 @@ export const PAYWALL_LINE = "<paywall-line></paywall-line>";
 
 /** The block note's editor produces for an image; the optional Markdown title becomes the caption. */
 function figure(src: string, token: Tokens.Image): string {
-  const caption = token.title ? `<figcaption>${escapeHtml(token.title)}</figcaption>` : "";
+  // editor.note.com's ProseMirror image rule sets `contentElement: "figcaption"` without a null check;
+  // omitting <figcaption> causes DOMParser to throw on null.firstChild and render a 404 page.
+  const caption = `<figcaption>${token.title ? escapeHtml(token.title) : ""}</figcaption>`;
   return `<figure><img src="${escapeAttr(src)}" alt="${escapeAttr(token.text ?? "")}" width="620" height="auto">${caption}</figure>\n`;
 }
 
